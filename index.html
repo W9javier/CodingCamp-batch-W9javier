@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AuraTimer - Premium Focus Timer with Minimalist Design">
+    <meta name="theme-color" content="#FF6B6B">
+    <title>🌅 AuraTimer - Premium Focus Timer</title>
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/timer.css">
+    <link rel="stylesheet" href="css/soundscape.css">
+    <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">🌅 AuraTimer</h1>
+                <p class="app-subtitle">Premium Focus Timer</p>
+            </div>
+            <button class="settings-btn" id="settingsBtn" aria-label="Open Settings">
+                <span>⚙️</span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Timer Section -->
+            <section class="timer-section">
+                <div class="timer-container">
+                    <!-- Status Indicator -->
+                    <div class="phase-indicator" id="phaseIndicator">
+                        🔴 Work Focus
+                    </div>
+
+                    <!-- Timer Display -->
+                    <div class="timer-display" id="timerDisplay">
+                        25:00
+                    </div>
+
+                    <!-- Progress Ring (Visual Indicator) -->
+                    <svg class="progress-ring" id="progressRing" viewBox="0 0 200 200">
+                        <circle class="progress-ring-circle" cx="100" cy="100" r="95" />
+                    </svg>
+
+                    <!-- Control Buttons -->
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" id="startBtn" aria-label="Start Timer">
+                            ▶ Start
+                        </button>
+                        <button class="btn btn-secondary" id="pauseBtn" aria-label="Pause Timer" disabled>
+                            ⏸ Pause
+                        </button>
+                        <button class="btn btn-danger" id="resetBtn" aria-label="Reset Timer">
+                            🔄 Reset
+                        </button>
+                    </div>
+
+                    <!-- Timer Settings Quick Access -->
+                    <div class="timer-presets">
+                        <button class="preset-btn active" data-duration="1500" title="25 min work session">
+                            25m
+                        </button>
+                        <button class="preset-btn" data-duration="300" title="5 min break">
+                            5m
+                        </button>
+                        <button class="preset-btn" data-duration="900" title="15 min long break">
+                            15m
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar: Soundscape + Analytics -->
+            <aside class="sidebar">
+                <!-- Soundscape Studio Section -->
+                <section class="soundscape-section">
+                    <h2 class="section-title">🎵 Soundscape Studio</h2>
+                    
+                    <div class="soundscape-player">
+                        <!-- Current Sound Display -->
+                        <div class="sound-display">
+                            <p class="sound-name" id="soundName">Lo-Fi Beats</p>
+                            <p class="sound-description" id="soundDescription">Soft rhythm for focus</p>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="soundscape-controls">
+                            <button class="audio-btn" id="prevSoundBtn" aria-label="Previous Sound">
+                                ⏮
+                            </button>
+                            <button class="audio-btn play-btn" id="playSoundBtn" aria-label="Play Sound">
+                                ▶
+                            </button>
+                            <button class="audio-btn" id="nextSoundBtn" aria-label="Next Sound">
+                                ⏭
+                            </button>
+                        </div>
+
+                        <!-- Volume Control -->
+                        <div class="volume-control">
+                            <label for="volumeSlider">Volume:</label>
+                            <input 
+                                type="range" 
+                                id="volumeSlider" 
+                                class="volume-slider" 
+                                min="0" 
+                                max="100" 
+                                value="60"
+                                aria-label="Volume Control"
+                            >
+                            <span class="volume-display" id="volumeDisplay">60%</span>
+                        </div>
+
+                        <!-- Sound List -->
+                        <div class="sound-list">
+                            <button class="sound-item active" data-sound="lo-fi">🎹 Lo-Fi Beats</button>
+                            <button class="sound-item" data-sound="white-noise">❄️ White Noise</button>
+                            <button class="sound-item" data-sound="ocean">🌊 Ocean Waves</button>
+                            <button class="sound-item" data-sound="rain">🌧️ Rain</button>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Audio Elements -->
+                    <audio id="audioPlayer" preload="auto"></audio>
+                </section>
+
+                <!-- Analytics Section -->
+                <section class="analytics-section">
+                    <h2 class="section-title">📊 Today's Analytics</h2>
+                    
+                    <div class="analytics-board">
+                        <!-- Stat Cards -->
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <p class="stat-label">Total Focus Time</p>
+                                <p class="stat-value" id="totalFocusTime">0h 0m</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <p class="stat-label">Sessions Completed</p>
+                                <p class="stat-value" id="sessionsCompleted">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-content">
+                                <p class="stat-label">Focus Streak</p>
+                                <p class="stat-value" id="focusStreak">0 days</p>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Progress Chart -->
+                        <div class="weekly-chart">
+                            <h3 class="chart-title">Weekly Progress</h3>
+                            <div class="chart-container">
+                                <div class="chart-bars" id="chartBars">
+                                    <!-- Generated by JavaScript -->
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar" style="height: 45%;"></div>
+                                        <span class="chart-label">Mon</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar" style="height: 60%;"></div>
+                                        <span class="chart-label">Tue</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar" style="height: 70%;"></div>
+                                        <span class="chart-label">Wed</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar" style="height: 50%;"></div>
+                                        <span class="chart-label">Thu</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar" style="height: 80%;"></div>
+                                        <span class="chart-label">Fri</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar" style="height: 35%;"></div>
+                                        <span class="chart-label">Sat</span>
+                                    </div>
+                                    <div class="chart-bar-group">
+                                        <div class="chart-bar" style="height: 55%;"></div>
+                                        <span class="chart-label">Sun</span>
+                                    </div>
+                                </div>
+                                <p class="chart-note">Minutes of focus per day</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </main>
+
+        <!-- Settings Modal (Hidden) -->
+        <div class="modal" id="settingsModal" role="dialog" aria-labelledby="settingsTitle" aria-hidden="true">
+            <div class="modal-overlay" id="modalOverlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="settingsTitle">Settings</h2>
+                    <button class="modal-close" id="closeModalBtn" aria-label="Close Settings">✕</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Timer Settings -->
+                    <div class="settings-group">
+                        <h3>Timer Durations</h3>
+                        <label>Work Session (minutes):
+                            <input type="number" id="workDuration" min="1" max="60" value="25">
+                        </label>
+                        <label>Break Time (minutes):
+                            <input type="number" id="breakDuration" min="1" max="30" value="5">
+                        </label>
+                        <label>Long Break (minutes):
+                            <input type="number" id="longDuration" min="1" max="60" value="15">
+                        </label>
+                    </div>
+
+                    <!-- Audio Settings -->
+                    <div class="settings-group">
+                        <h3>Audio Settings</h3>
+                        <label>
+                            <input type="checkbox" id="autoPlayAudio" checked>
+                            Auto-play sound when timer starts
+                        </label>
+                        <label>
+                            <input type="checkbox" id="enableNotification" checked>
+                            Enable sound notifications
+                        </label>
+                    </div>
+
+                    <!-- App Settings -->
+                    <div class="settings-group">
+                        <h3>App Settings</h3>
+                        <label>
+                            <input type="checkbox" id="enableNotificationAlert" checked>
+                            Browser notifications
+                        </label>
+                        <button class="btn btn-danger" id="clearDataBtn">🗑️ Clear All Data</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="saveSettingsBtn">💾 Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/soundscape.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+/* ============================================
+   AuraTimer - Soundscape Component Styles
+   ============================================ */
+
+.soundscape-section {
+    border: 1px solid var(--color-neutral-light);
+}
+
+/* ============================================
+   Soundscape Player
+   ============================================ */
+
+.soundscape-player {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* ============================================
+   Sound Display
+   ============================================ */
+
+.sound-display {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, var(--color-long-break), rgba(78, 205, 196, 0.1));
+    border-radius: var(--radius-md);
+    animation: slideDown var(--transition-normal);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sound-name {
+    font-size: 16px;
+    font-weight: var(--font-weight-semi-bold);
+    color: var(--color-text-dark);
+    margin: 0 0 var(--spacing-xs) 0;
+}
+
+.sound-description {
+    font-size: 12px;
+    color: var(--color-gray);
+    margin: 0;
+}
+
+/* ============================================
+   Soundscape Controls
+   ============================================ */
+
+.soundscape-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.audio-btn {
+    background: linear-gradient(135deg, var(--color-long-break), var(--color-long-break-light));
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-md);
+    border: none;
+    cursor: pointer;
+}
+
+.audio-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.audio-btn:active {
+    transform: translateY(-1px);
+}
+
+.audio-btn.play-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    background: linear-gradient(135deg, var(--color-work), var(--color-work-light));
+}
+
+.audio-btn.play-btn.playing {
+    animation: pulse-play 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-play {
+    0%, 100% {
+        box-shadow: var(--shadow-lg), 0 0 0 0 rgba(255, 107, 107, 0.7);
+    }
+    50% {
+        box-shadow: var(--shadow-lg), 0 0 0 10px rgba(255, 107, 107, 0);
+    }
+}
+
+/* ============================================
+   Volume Control
+   ============================================ */
+
+.volume-control {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--color-neutral);
+    border-radius: var(--radius-md);
+}
+
+.volume-control label {
+    font-size: 13px;
+    font-weight: var(--font-weight-semi-bold);
+    color: var(--color-text-dark);
+    margin: 0;
+    margin-bottom: var(--spacing-xs);
+}
+
+.volume-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--color-gray) 0%, var(--color-work) 100%);
+    outline: none;
+    cursor: pointer;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--color-work);
+    transition: all var(--transition-fast);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Firefox */
+.volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--color-work);
+    transition: all var(--transition-fast);
+}
+
+.volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: var(--shadow-lg);
+}
+
+.volume-display {
+    text-align: center;
+    font-size: 12px;
+    color: var(--color-work);
+    font-weight: var(--font-weight-semi-bold);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: white;
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   Sound List
+   ============================================ */
+
+.sound-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.sound-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-neutral);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+    font-size: 14px;
+    font-weight: var(--font-weight-semi-bold);
+    color: var(--color-text-dark);
+}
+
+.sound-item:hover {
+    background: var(--color-neutral-light);
+    border-color: var(--color-long-break);
+}
+
+.sound-item.active {
+    background: linear-gradient(135deg, var(--color-long-break), var(--color-long-break-light));
+    color: white;
+    border-color: var(--color-long-break);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================
+   Soundscape Responsive
+   ============================================ */
+
+@media (max-width: 768px) {
+    .soundscape-section {
+        padding: var(--spacing-md);
+    }
+
+    .audio-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+
+    .audio-btn.play-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+    }
+
+    .sound-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sound-item {
+        flex: 1;
+        min-width: 70px;
+        text-align: center;
+        padding: var(--spacing-sm);
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .soundscape-controls {
+        gap: var(--spacing-sm);
+    }
+
+    .audio-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .audio-btn.play-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 18px;
+    }
+
+    .sound-item {
+        font-size: 11px;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .volume-control {
+        padding: var(--spacing-sm);
+    }
+
+    .sound-display {
+        padding: var(--spacing-sm);
+    }
+
+    .sound-name {
+        font-size: 14px;
+    }
+
+    .sound-description {
+        font-size: 11px;
+    }
+}
